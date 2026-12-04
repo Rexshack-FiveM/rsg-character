@@ -1,11 +1,14 @@
 # rsg-character 0.1.0 - Technical Documentation
 
+> **Platform: FiveM for GTA V Enhanced only.** You need the Enhanced server (Cfx Server, `cfx-server`), and players need GTA V Enhanced and the FiveM for GTA V Enhanced client. This is not built for FiveM Legacy. Enhanced is in early access, and the framework has not yet been tested on a live server.
+
 ## Summary
 Character selection and creator. Players pick, create or delete characters, set heritage, face, hair and clothing, then spawn.
 
 | | |
 |---|---|
 | Version | 0.1.0 |
+| Platform | FiveM for GTA V Enhanced (not Legacy) |
 | Dependencies | rsg-core, oxmysql |
 | Optional | spawnmanager (autospawn is turned off if running) |
 | Database tables | Uses rsg_characters from rsg-core |
@@ -90,7 +93,8 @@ Change the slot limit with `Config.MaxCharacters`. Move the preview spot with `C
 | Spawns before selection | Another resource is spawning the player; disable it |
 
 ## 14. Known limitations
-- Not yet run on a live FiveM server.
+- Not yet run on a live FiveM for GTA V Enhanced server.
+- FiveM Legacy is not a target and is not supported.
 - Face features are numbered, not named.
 - Clothing is a basic set (top, undershirt, arms, trousers, shoes) chosen by drawable number, with no check that a variant exists. No hats, glasses, makeup or later editing.
 - No spawn location picker.
