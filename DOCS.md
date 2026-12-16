@@ -21,3 +21,6 @@ en, de, el, es, fr, ja, nl, pl, pt-br, ro
 
 ## Known limitations
 Not yet run on a live Enhanced server. Item labels are not translated.
+
+## Controls
+ESC leaves the creator and returns to the character list.

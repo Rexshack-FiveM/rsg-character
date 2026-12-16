@@ -13,7 +13,8 @@ end
 local function cleanName(v)
     if type(v) ~= 'string' then return nil end
     v = v:match('^%s*(.-)%s*$')
-    if #v < 2 or #v > 30 or v:find('[%c%d<>&"\\]') then return nil end
+    local length = utf8.len(v)
+    if not length or length < 2 or length > 30 or v:find('[%c%d<>&"\\]') then return nil end
     return v
 end
 
@@ -46,7 +47,7 @@ Callback.register('list', function(src)
 end)
 
 Callback.register('create', function(src, data)
-    if type(data) ~= 'table' then return false end
+    if type(data) ~= 'table' or exports['rsg-core']:GetPlayerData(src) then return false end
     local first, last = cleanName(data.firstname), cleanName(data.lastname)
     local y, m, d = tostring(data.birthdate):match('^(%d%d%d%d)%-(%d%d)%-(%d%d)$')
     y, m, d = tonumber(y), tonumber(m), tonumber(d)

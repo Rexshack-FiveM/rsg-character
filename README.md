@@ -9,3 +9,5 @@ Requires oxmysql and rsg-core. Add `ensure rsg-character` to server.cfg after it
 Settings: `shared/config.lua` (slots, spawn, preview position, models).
 
 See DOCS.md for the API.
+
+ESC leaves the creator and returns to the character list.
