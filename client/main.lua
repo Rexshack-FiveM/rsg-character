@@ -142,6 +142,7 @@ RegisterNUICallback('play', function(data, cb)
     Wait(1000)
     FreezeEntityPosition(PlayerPedId(), false)
     DisplayRadar(true)
+    TriggerEvent('rsg-core:client:spawned') -- restores saved health
     DoScreenFadeIn(800)
 end)
 
