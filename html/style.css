@@ -1,13 +1,29 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Segoe UI,Arial,sans-serif;color:#eee;background:transparent;user-select:none}
 [hidden]{display:none!important}
-#panel{position:fixed;top:3vh;bottom:3vh;left:2vw;width:360px;background:rgba(16,18,24,.93);border-radius:10px;padding:18px;overflow-y:auto}
-h1{font-size:20px;margin-bottom:14px}h2{font-size:13px;margin:14px 0 6px;color:#f59e0b;text-transform:uppercase}
+#app{position:fixed;inset:0}
+#panel{position:fixed;top:3vh;bottom:3vh;left:2vw;width:380px;background:rgba(16,18,24,.93);border-radius:10px;padding:18px;display:flex;flex-direction:column;overflow-y:auto}
+h1{font-size:20px;margin-bottom:12px}h2{font-size:13px;margin:14px 0 6px;color:#f59e0b;text-transform:uppercase}
 .card{background:#232733;border-radius:8px;padding:12px;margin-bottom:8px}
 .card small{display:block;color:#9aa;margin:3px 0 8px}
-button{background:#f59e0b;color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin-right:6px}
+button{background:#f59e0b;color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin:0 6px 6px 0}
 button.alt{background:#343a4a;color:#eee}button.danger{background:#b91c1c;color:#fff}
+button.small{padding:5px 9px;font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+nav .tab{background:#232733;color:#bcc;margin:0;padding:6px 10px;font-size:12px}nav .tab.on{background:#f59e0b;color:#111}
+.content{flex:1;overflow-y:auto;padding-right:4px;min-height:120px}
 label{display:block;font-size:12px;color:#bcc;margin-top:8px}
-input{width:100%;margin-top:3px}
-input:not([type=range]){background:#232733;border:1px solid #3a4052;color:#eee;padding:7px;border-radius:6px}
-.error{color:#f87171;font-size:12px;margin:8px 0}
+.row{display:flex;align-items:center;gap:6px;margin-top:6px}.row label{flex:1;margin:0}.row input,.row select{flex:1}
+.row button{margin:0}
+.stepper{display:flex;align-items:center;gap:4px}.stepper button{margin:0}
+.value{min-width:76px;text-align:center;font-size:12px;color:#eee}
+input,select{width:100%;margin-top:3px}
+input:not([type=range]):not([type=checkbox]),select{background:#232733;border:1px solid #3a4052;color:#eee;padding:7px;border-radius:6px}
+input[type=range]{accent-color:#f59e0b}
+.check{display:flex;align-items:center;gap:8px;margin:4px 0;color:#ddd}.check input{width:auto;margin:0;accent-color:#f59e0b}
+.tattoos{margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;margin-top:10px;border-top:1px solid #2c3140;padding-top:10px}
+.price{font-size:14px;color:#f59e0b;margin:4px 0 8px;font-weight:600}
+.actions{display:flex}
+.error{color:#f87171;font-size:12px;margin:6px 0}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3a4052;border-radius:3px}

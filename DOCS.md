@@ -3,24 +3,64 @@
 > **For FiveM for GTA V Enhanced only.** Not tested on FiveM Legacy, and not for RedM.
 
 ## Overview
-Character selection, creation, appearance and spawning.
+Character selection, creation, appearance and spawning, and everything that changes a character's look afterwards: clothing shops, barbers, tattoo parlours, the plastic surgeon, saved outfits, job clothing rooms, the outfit bag and the admin ped menu.
 
 ## Configuration
-Settings: `shared/config.lua` (slots, spawn, preview position, models).
+Settings: `shared/config.lua`.
 
-`Config.PreviewCoords` is where the character stands during creation and selection, and its heading sets the camera direction. The z value is the middle of the ped (about 1 m above the ground) and must be outdoors or in an interior the game has loaded. `Config.Spawn` is where a new character enters the world. Each player is in a private routing bucket with no NPCs or traffic while choosing.
+- `Config.PreviewCoords` is where the character stands during creation and selection, and its heading sets the camera direction. The z value is the middle of the ped (about 1 m above the ground) and must be outdoors or in an interior the game has loaded. `Config.Spawn` is where a new character enters the world. Each player is in a private routing bucket with no NPCs or traffic while choosing.
+- `Config.Bare` is what a freemode ped wears with nothing on; `Config.StarterOutfits` are offered in the creator (the first one is put on by default). `Config.CreationTattoos` lets new characters pick tattoos for free.
+- `Config.Shops`: price, blip and locations of each shop type (`clothing`, `barber`, `tattoo`, `surgeon`). The price is paid once per visit that changes something (per new tattoo in tattoo parlours), from cash first, then bank. `Config.ShopDistance` is how close the player must stand.
+- `Config.MaxOutfits`, `Config.OutfitBagItem`, `Config.OutfitBagMinutes`: saved outfits and the outfit bag.
+- `Config.ClothingRooms` and `Config.JobOutfits`: job locker rooms and the outfits each grade may wear. The drawable numbers shipped are examples; check them in game.
+- `Config.Restricted`: clothing only some jobs (from a grade) or ace holders may pick, for example VIP clothing.
+- `Config.Peds` and `Config.PedMenuMinutes`: models `/pedmenu` can turn a player into.
+
+## What each place may change
+The server never stores what the client sends as it is. It cleans every value, then copies only the part of the look the place may change onto the saved look:
+
+| Place | Changes |
+| --- | --- |
+| Character creator | Everything except the ped model (tattoos only with `Config.CreationTattoos`) |
+| Clothing shop | Clothes and accessories |
+| Barber | Hair, eye colour, beard, eyebrows, chest hair and makeup |
+| Plastic surgeon | Parents, resemblance, skin tone and face shape |
+| Tattoo parlour | Tattoos (removing them is free) |
+| `/pedmenu` | Everything, including the ped model, for 10 minutes or one save |
+| Outfits | The clothes and accessories of a saved outfit, or a job outfit |
+
+Shops check that the player is standing at one (unless opened with the `OpenShop` export), and nothing is charged when nothing changed. Restricted clothing is put back to what the player wore before.
+
+## Editor
+Tabs: Identity (creation only), Body, Heritage, Face (20 named features), Hair, Makeup (13 head overlays with opacity and colours), Clothes (10 components with variants), Accessories (hats, glasses, ears, watches, bracelets), Tattoos (775 game tattoos by zone, with search), Outfits. Limits are read from the game, so addon clothing shows up. Camera presets (face, torso, body, legs, feet), drag on the game view to turn the ped, scroll to zoom, a hands-up pose, a random outfit button, and face codes to copy a face as text and paste it back.
+
+## Outfits
+Saved at clothing shops, at the player's job clothing room, or anywhere for a few minutes after using the outfit bag. Players can save what they wear, wear, rename and delete outfits, and share one with an 8 character code that another player imports. Job clothing rooms also list the job's outfits for the player's grade, and a Civilian clothes button puts back what they wore before.
 
 ## API
-Client export: `ApplyAppearance(appearance)`. Command (ace restricted): `/logout`.
+Client exports: `ApplyAppearance(appearance)`, `GetAppearance()`, `OpenOutfits()`.
+
+Server exports:
+- `GetAppearance(src)`: the saved appearance.
+- `SetAppearance(src, appearance)`: cleans, saves and puts it on. Trusted, so it may change anything.
+- `OpenShop(src, kind, price)`: opens a shop wherever the player is; `price` overrides the shop's (0 for free). The grant lasts 10 minutes.
+- `OpenOutfits(src, minutes)`: opens the outfit menu wherever the player is.
+
+Commands: `/reloadskin` (everyone, puts the saved look back on), `/pedmenu [id]` and `/logout` (ace restricted).
+
+rsg-inventory item `outfitbag` opens the outfit menu (server event `rsg-character:server:outfitBag`, not callable by clients).
+
+## Appearance format
+`{ v = 2, sex, model?, mother, father, mix, skin, features[20], eyes, hair = { style, texture, colour, highlight }, overlays = { name = { style, opacity, colour, colour2 } }, components = { part = { drawable, texture } }, props = { part = { drawable, texture } }, tattoos = { 'collection:overlay' }, civilian? }`. Characters saved by 2.1 are converted when they log in.
 
 ## Database
-Uses `rsg_characters` through rsg-core.
+Uses `rsg_characters` through rsg-core, and `rsg_outfits` (created at start). Outfits of deleted characters are removed.
 
 ## Languages
 en, de, el, es, fr, ja, nl, pl, pt-br, ro
 
 ## Known limitations
-Not yet run on a live Enhanced server. Item labels are not translated.
+Not yet run on a live Enhanced server. Tattoo names and ped model names are in English. No hair fades, auto-arms or clothing thumbnails. A ped model change from `/pedmenu` drops weapons the ped was holding.
 
 ## Controls
-ESC leaves the creator and returns to the character list.
+E opens a shop or clothing room. ESC leaves the creator and returns to the character list, or closes a shop without paying.

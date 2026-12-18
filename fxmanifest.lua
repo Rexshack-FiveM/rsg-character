@@ -1,12 +1,12 @@
 fx_version 'cerulean'
 game 'gta5'
 name 'rsg-character'
-version '2.1.0'
+version '2.2.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-character'
-description 'RSG character selection and creation'
-shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua' }
-client_script 'client/main.lua'
-server_script 'server/main.lua'
+description 'RSG character selection, creation, appearance, clothing shops, barbers, tattoos and outfits'
+shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/tattoos.lua', 'shared/appearance.lua' }
+client_scripts { 'client/appearance.lua', 'client/main.lua', 'client/shops.lua' }
+server_scripts { '@oxmysql/lib/MySQL.lua', 'server/appearance.lua', 'server/main.lua' }
 ui_page 'html/index.html'
 files { 'html/*', 'locales/*.json' }
-dependency 'rsg-core'
+dependencies { 'rsg-core', 'oxmysql' }

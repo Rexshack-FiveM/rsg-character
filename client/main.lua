@@ -1,39 +1,5 @@
-local cam, open = nil, false
-
-local function loadModel(sex)
-    local model = joaat(Config.Models[sex + 1])
-    if GetEntityModel(PlayerPedId()) == model then return end
-    local heading = GetEntityHeading(PlayerPedId())
-    RequestModel(model)
-    while not HasModelLoaded(model) do Wait(0) end
-    SetPlayerModel(PlayerId(), model)
-    SetModelAsNoLongerNeeded(model)
-    SetPedDefaultComponentVariation(PlayerPedId())
-    if open then
-        -- A model swap makes a new ped, so put it back on the preview spot.
-        local c = Config.PreviewCoords
-        SetEntityCoordsNoOffset(PlayerPedId(), c.x, c.y, c.z, false, false, false)
-        SetEntityHeading(PlayerPedId(), heading)
-    end
-    FreezeEntityPosition(PlayerPedId(), open)
-    SetEntityVisible(PlayerPedId(), true, false)
-end
-
-local function apply(a)
-    loadModel(a.sex)
-    local ped = PlayerPedId()
-    SetPedHeadBlendData(ped, a.mother, a.father, 0, a.mother, a.father, 0, a.mix + 0.0, a.skin + 0.0, 0.0, false)
-    for i = 1, 20 do SetPedFaceFeature(ped, i - 1, (a.features[i] or 0) + 0.0) end
-    SetPedComponentVariation(ped, 2, a.hair, 0, 0)
-    SetPedHairColor(ped, a.hairColour, a.hairColour)
-    SetPedEyeColor(ped, a.eyes)
-    SetPedHeadOverlay(ped, 1, a.beard < 0 and 255 or a.beard, 1.0)
-    SetPedHeadOverlayColor(ped, 1, 1, a.hairColour, a.hairColour)
-    for key, id in pairs(Config.Components) do
-        SetPedComponentVariation(ped, id, a.clothes[key] or 0, 0, 0)
-    end
-end
-exports('ApplyAppearance', apply)
+-- Character selection, creation and spawning.
+local selecting = false
 
 local function place(c)
     local ped = PlayerPedId()
@@ -56,19 +22,6 @@ local function loadArea(c)
     ClearFocus()
 end
 
-local function camera(focus)
-    local c = Config.PreviewCoords
-    local dist, height = 2.8, 0.2
-    if focus == 'face' then dist, height = 0.9, 0.65 end
-    -- Use the spot's heading, not the ped's, so rotating turns the ped and not the camera.
-    local heading = math.rad(c.w)
-    local forward = vector3(-math.sin(heading), math.cos(heading), 0.0)
-    if not cam then cam = CreateCam('DEFAULT_SCRIPTED_CAMERA', true) end
-    SetCamCoord(cam, c.x + forward.x * dist, c.y + forward.y * dist, c.z + height)
-    PointCamAtCoord(cam, c.x, c.y, c.z + height)
-    RenderScriptCams(true, false, 0, true, true)
-end
-
 local function refresh()
     local list = Callback.await('list')
     if not list then return end
@@ -76,20 +29,22 @@ local function refresh()
 end
 
 local function show()
-    if open then return end
-    open = true
+    if selecting then return end
+    selecting = true
+    if Editor.open then Editor.close(false) end
     DoScreenFadeOut(0)
     local c = Config.PreviewCoords
+    Editor.mode, Editor.stage = 'create', c
     -- Without spawnmanager the player has never been spawned, so do it here.
     NetworkResurrectLocalPlayer(c.x, c.y, c.z, c.w, 0, false)
-    loadModel(0)
+    Editor.apply({ sex = 0 })
     place(c)
     FreezeEntityPosition(PlayerPedId(), true)
     SetEntityVisible(PlayerPedId(), true, false)
     loadArea(c)
     NetworkOverrideClockTime(12, 0, 0)
     Wait(500)
-    camera()
+    Editor.camera('body')
     DisplayRadar(false)
     SetNuiFocus(true, true)
     refresh()
@@ -98,20 +53,41 @@ end
 
 RegisterNetEvent('rsg-character:client:open', show)
 
-RegisterNUICallback('preview', function(data, cb)
-    if open and data.appearance then apply(data.appearance) camera(data.focus) end
+RegisterNUICallback('hover', function(data, cb)
+    if selecting and not Editor.open and type(data.appearance) == 'table' then Editor.apply(data.appearance) end
     cb({})
 end)
 
-RegisterNUICallback('rotate', function(data, cb)
-    if open then SetEntityHeading(PlayerPedId(), GetEntityHeading(PlayerPedId()) + (tonumber(data.by) or 0)) end
+RegisterNUICallback('creator', function(data, cb)
+    cb({})
+    if not selecting then return end
+    local starters = {}
+    for sex = 0, 1 do
+        starters[sex + 1] = {}
+        for i, o in ipairs(Config.StarterOutfits[sex] or {}) do starters[sex + 1][i] = { label = o.label, components = o.components, props = o.props } end
+    end
+    local a = { sex = 0, mother = 21, father = 0, mix = 0.5, skin = 0.5, hair = { 1, 0, 0, 0 } }
+    local first = Config.StarterOutfits[0] and Config.StarterOutfits[0][1]
+    a = Appearance.clean(a)
+    if first then a = Appearance.wear(a, first) end
+    Editor.show({
+        mode = 'create', stage = Config.PreviewCoords, appearance = a, starters = starters, extra = { slot = data.slot },
+        sections = { model = true, heritage = true, hair = true, clothes = true, tattoos = Config.CreationTattoos or nil },
+    })
+end)
+
+RegisterNUICallback('leaveCreator', function(_, cb)
+    Editor.close(false)
     cb({})
 end)
 
 RegisterNUICallback('create', function(data, cb)
     local ok = Callback.await('create', data)
     cb({ ok = ok ~= false })
-    if ok then refresh() end
+    if ok then
+        Editor.close(false)
+        refresh()
+    end
 end)
 
 RegisterNUICallback('delete', function(data, cb)
@@ -126,10 +102,11 @@ RegisterNUICallback('play', function(data, cb)
     if not result then return end
     DoScreenFadeOut(300)
     Wait(350)
-    open = false
+    selecting = false
     SetNuiFocus(false, false)
     SendNUIMessage({ action = 'close' })
-    apply(result.appearance)
+    Editor.apply(result.appearance)
+    Editor.mode, Editor.stage = nil, nil
     -- Stay frozen until the destination has loaded, or the ped falls through the map.
     FreezeEntityPosition(PlayerPedId(), true)
     local p = result.position
@@ -137,8 +114,7 @@ RegisterNUICallback('play', function(data, cb)
     NetworkClearClockTimeOverride()
     place(target)
     loadArea(target)
-    RenderScriptCams(false, false, 0, true, true)
-    if cam then DestroyCam(cam, false) cam = nil end
+    Editor.destroyCam()
     Wait(1000)
     FreezeEntityPosition(PlayerPedId(), false)
     DisplayRadar(true)
