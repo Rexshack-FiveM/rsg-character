@@ -121,6 +121,9 @@ Callback.register('purchase', function(src, kind, data)
     if price > 0 and not pay(src, price) then return { error = 'no_money' } end
     if g and (g.kind == kind or kind == 'pedmenu') then grants[src] = nil end
     core:SetAppearance(src, out)
+    if Config.LogAppearance and price > 0 then
+        core:Log('character', 'appearance', { src = src, title = 'Appearance purchase', fields = { { name = 'Shop', value = kind }, { name = 'Price', value = '$' .. price } } })
+    end
     return { ok = true, appearance = out, paid = price }
 end)
 

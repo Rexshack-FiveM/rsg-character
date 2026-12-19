@@ -38,13 +38,21 @@ Callback.register('create', function(src, data)
     if not Config.CreationTattoos then appearance.tattoos = {} end
     Restrict(src, nil, appearance)
     local info = { firstname = first, lastname = last, birthdate = ('%04d-%02d-%02d'):format(y, m, d) }
-    return exports['rsg-core']:CreateCharacter(src, slot, info, appearance)
+    local res = exports['rsg-core']:CreateCharacter(src, slot, info, appearance)
+    if res then
+        exports['rsg-core']:Log('character', 'create', { src = src, title = 'Character created', level = 'success', fields = {
+            { name = 'Name', value = first .. ' ' .. last }, { name = 'Born', value = info.birthdate }, { name = 'Slot', value = slot } } })
+    end
+    return res
 end)
 
 Callback.register('delete', function(src, citizenid)
     if not Config.AllowDelete or type(citizenid) ~= 'string' then return false end
     local ok = exports['rsg-core']:DeleteCharacter(src, citizenid)
-    if ok then MySQL.update('DELETE FROM rsg_outfits WHERE citizenid = ?', { citizenid }) end
+    if ok then
+        MySQL.update('DELETE FROM rsg_outfits WHERE citizenid = ?', { citizenid })
+        exports['rsg-core']:Log('character', 'delete', { src = src, title = 'Character deleted', level = 'alert', fields = { { name = 'Citizen ID', value = citizenid:sub(1, 12) } } })
+    end
     return ok
 end)
 

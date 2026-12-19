@@ -1,7 +1,7 @@
 fx_version 'cerulean'
 game 'gta5'
 name 'rsg-character'
-version '2.2.0'
+version '2.3.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-character'
 description 'RSG character selection, creation, appearance, clothing shops, barbers, tattoos and outfits'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/tattoos.lua', 'shared/appearance.lua' }

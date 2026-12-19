@@ -72,3 +72,6 @@ Config.Restricted = {}
 -- /pedmenu (ace restricted) can also turn a player into one of these models.
 Config.Peds = { 'a_m_y_hipster_01', 'a_f_y_hipster_01', 'a_m_m_beach_01', 'a_f_y_beach_01', 's_m_y_cop_01', 's_f_y_cop_01' }
 Config.PedMenuMinutes = 10 -- how long a /pedmenu grant lasts
+
+-- Discord log (rsg-core webhook channel "character"): characters created and deleted.
+Config.LogAppearance = false -- also log paid appearance changes (clothing, barber, tattoo shops)

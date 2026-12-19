@@ -64,3 +64,8 @@ Not yet run on a live Enhanced server. Tattoo names and ped model names are in E
 
 ## Controls
 E opens a shop or clothing room. ESC leaves the creator and returns to the character list, or closes a shop without paying.
+
+## Discord log
+Uses the shared webhook system of rsg-core, channel `character`. Set `set rsg_webhook_character "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
+Characters created and deleted (deletion is an alert), and optionally paid appearance changes (`Config.LogAppearance`).
+Entries are embeds with the player, character, job, Discord mention, license and position. Use `/webhooktest character` to check it. See the rsg-core DOCS.md for every option.
