@@ -79,7 +79,7 @@ Callback.register('blocked', function(src)
 end)
 
 local function pay(src, price)
-    return core:RemoveMoney(src, 'cash', price) or core:RemoveMoney(src, 'bank', price)
+    return core:RemoveMoney(src, 'cash', price, 'service:appearance') or core:RemoveMoney(src, 'bank', price, 'service:appearance')
 end
 
 local function grant(src)
@@ -118,7 +118,9 @@ Callback.register('purchase', function(src, kind, data)
         price = price * added
     end
     if Appearance.same(out, cur) then price = 0 end
+    price = Economy.Price('service', price) -- multipliers and sales tax from the economy
     if price > 0 and not pay(src, price) then return { error = 'no_money' } end
+    if price > 0 then Economy.Collect(price, 'sales tax: appearance') end
     if g and (g.kind == kind or kind == 'pedmenu') then grants[src] = nil end
     core:SetAppearance(src, out)
     if Config.LogAppearance and price > 0 then
