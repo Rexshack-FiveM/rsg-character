@@ -29,6 +29,8 @@ Callback.register('create', function(src, data)
     local y, m, d = tostring(data.birthdate):match('^(%d%d%d%d)%-(%d%d)%-(%d%d)$')
     y, m, d = tonumber(y), tonumber(m), tonumber(d)
     if not first or not last or not y or y < 1900 or y > 2010 or m < 1 or m > 12 or d < 1 or d > 31 then return false end
+    -- Reject dates that do not exist, such as 31 February.
+    if os.date('!%Y-%m-%d', os.time({ year = y, month = m, day = d, hour = 12 })) ~= ('%04d-%02d-%02d'):format(y, m, d) then return false end
     local slot = int(data.slot, 1, Config.Slots)
     -- New characters are always freemode peds, with tattoos only if the config allows it.
     local appearance = Appearance.clean(data.appearance)
