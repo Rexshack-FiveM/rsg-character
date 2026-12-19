@@ -54,7 +54,7 @@ rsg-inventory item `outfitbag` opens the outfit menu (server event `rsg-characte
 `{ v = 2, sex, model?, mother, father, mix, skin, features[20], eyes, hair = { style, texture, colour, highlight }, overlays = { name = { style, opacity, colour, colour2 } }, components = { part = { drawable, texture } }, props = { part = { drawable, texture } }, tattoos = { 'collection:overlay' }, civilian? }`. Characters saved by 2.1 are converted when they log in.
 
 ## Database
-Uses `rsg_characters` through rsg-core, and `rsg_outfits` (created at start). Outfits of deleted characters are removed.
+Uses `rsg_characters` through rsg-core, and `rsg_outfits` (created at start; `sql/rsg-character.sql` is the manual option, and the txAdmin recipe imports it). Outfits of deleted characters are removed.
 
 ## Languages
 en, de, el, es, fr, ja, nl, pl, pt-br, ro

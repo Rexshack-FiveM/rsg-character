@@ -4,7 +4,7 @@
 
 Character selection, creation, appearance and spawning, plus clothing shops, barbers, tattoo parlours, a plastic surgeon, saved outfits, job clothing rooms and an admin ped menu.
 
-Requires oxmysql and rsg-core 2.3.2 or later. Add `ensure rsg-character` to server.cfg after its dependencies. It creates the `rsg_outfits` table itself; characters stay in rsg-core's `rsg_characters`.
+Requires oxmysql and rsg-core 2.3.2 or later. Add `ensure rsg-character` to server.cfg after its dependencies. It creates the `rsg_outfits` table itself (`sql/rsg-character.sql` is the manual option); characters stay in rsg-core's `rsg_characters`.
 
 Settings: `shared/config.lua` (slots, spawn, preview position, shops and prices, clothing rooms, job outfits, restricted clothing, ped list).
 
