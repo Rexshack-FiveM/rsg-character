@@ -7,7 +7,7 @@ h1{font-size:20px;margin-bottom:12px}h2{font-size:13px;margin:14px 0 6px;color:#
 .card{background:#232733;border-radius:8px;padding:12px;margin-bottom:8px}
 .card small{display:block;color:#9aa;margin:3px 0 8px}
 button{background:#f59e0b;color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin:0 6px 6px 0}
-button.alt{background:#343a4a;color:#eee}button.danger{background:#b91c1c;color:#fff}
+button.alt{background:#343a4a;color:#eee}button.danger{background:#b84800;color:#fff}
 button.small{padding:5px 9px;font-size:12px}
 nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
 nav .tab{background:#232733;color:#bcc;margin:0;padding:6px 10px;font-size:12px}nav .tab.on{background:#f59e0b;color:#111}
@@ -25,5 +25,5 @@ input[type=range]{accent-color:#f59e0b}
 .tools{display:flex;flex-wrap:wrap;margin-top:10px;border-top:1px solid #2c3140;padding-top:10px}
 .price{font-size:14px;color:#f59e0b;margin:4px 0 8px;font-weight:600}
 .actions{display:flex}
-.error{color:#f87171;font-size:12px;margin:6px 0}
+.error{color:#fb923c;font-size:12px;margin:6px 0}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3a4052;border-radius:3px}
