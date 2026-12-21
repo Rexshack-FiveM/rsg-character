@@ -2,15 +2,21 @@
 
 > **For FiveM for GTA V Enhanced only.** Not tested on FiveM Legacy, and not for RedM.
 
-Character selection, creation, appearance and spawning, plus clothing shops, barbers, tattoo parlours, a plastic surgeon, saved outfits, job clothing rooms and an admin ped menu.
+Character selection, creation, appearance and spawning, plus clothing shops, barbers, tattoo parlours, a plastic surgeon, saved outfits, saved face presets, job clothing rooms and an admin ped menu.
 
-Requires oxmysql and rsg-core 2.3.2 or later. Add `ensure rsg-character` to server.cfg after its dependencies. It creates the `rsg_outfits` table itself (`sql/rsg-character.sql` is the manual option); characters stay in rsg-core's `rsg_characters`.
+Requires oxmysql and rsg-core 2.3.2 or later. Add `ensure rsg-character` to server.cfg after its dependencies. It creates the `rsg_outfits` and `rsg_face_presets` tables itself (`sql/rsg-character.sql` is the manual option); characters stay in rsg-core's `rsg_characters`.
 
 Settings: `shared/config.lua` (slots, spawn, preview position, shops and prices, clothing rooms, job outfits, restricted clothing, ped list).
 
 See DOCS.md for the API.
 
 ESC leaves the creator and returns to the character list, and closes a shop without paying.
+
+## What's new in 2.4.0
+- New look: icon tabs, SVG icons, sliders with value read-outs and a reset button each, colour swatches for hair and makeup colours (numbered steppers if the game build gives no RGB values), visible focus rings and labelled icon buttons.
+- Undo (button or Ctrl+Z, 40 steps), reset this tab, random face, and an eye button on every clothing part to take it off and put it back.
+- Third parent for the face blend (`third`, `thirdMix`).
+- Face presets: save, load, rename, delete and share faces with an 8 character code at the plastic surgeon, the barber and in /pedmenu (`Config.MaxFacePresets`).
 
 ## Credits
 Feature ideas come from [illenium-appearance](https://github.com/iLLeniumStudios/illenium-appearance) (MIT). The tattoo list in `shared/tattoos.lua` and the shop locations are converted from its data: Copyright (c) 2021 snakewiz, MIT licence. The code is written for RSG.

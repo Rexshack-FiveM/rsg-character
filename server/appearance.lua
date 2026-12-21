@@ -12,8 +12,18 @@ MySQL.ready(function()
         UNIQUE KEY code (code),
         KEY citizenid (citizenid)
     )]])
-    -- Outfits of deleted characters.
+    MySQL.query([[CREATE TABLE IF NOT EXISTS rsg_face_presets (
+        id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        citizenid VARCHAR(12) NOT NULL,
+        name VARCHAR(40) NOT NULL,
+        code VARCHAR(10) NULL,
+        data TEXT NOT NULL,
+        UNIQUE KEY code (code),
+        KEY citizenid (citizenid)
+    )]])
+    -- Outfits and face presets of deleted characters.
     MySQL.query('DELETE FROM rsg_outfits WHERE citizenid NOT IN (SELECT citizenid FROM rsg_characters)')
+    MySQL.query('DELETE FROM rsg_face_presets WHERE citizenid NOT IN (SELECT citizenid FROM rsg_characters)')
 end)
 
 local function current(src)
@@ -209,7 +219,8 @@ outfitCallback('deleteOutfit', function(_, data, _, d)
     return { ok = true }
 end)
 
-local function newCode()
+-- tbl is only ever one of our own two table names, never player input.
+local function newCode(tbl)
     local chars, code = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', nil
     repeat
         code = ''
@@ -217,7 +228,7 @@ local function newCode()
             local n = math.random(#chars)
             code = code .. chars:sub(n, n)
         end
-    until not MySQL.scalar.await('SELECT 1 FROM rsg_outfits WHERE code = ?', { code })
+    until not MySQL.scalar.await('SELECT 1 FROM ' .. tbl .. ' WHERE code = ?', { code })
     return code
 end
 
@@ -225,7 +236,7 @@ outfitCallback('shareOutfit', function(_, data, _, d)
     local row = own(d, data.id)
     if not row then return { error = 'failed' } end
     if row.code then return { ok = true, code = row.code } end
-    local code = newCode()
+    local code = newCode('rsg_outfits')
     MySQL.update.await('UPDATE rsg_outfits SET code = ? WHERE id = ?', { code, row.id })
     return { ok = true, code = code }
 end)
@@ -256,6 +267,82 @@ outfitCallback('wearCivilian', function(src, _, a, d)
     out.civilian = nil
     core:SetAppearance(src, out)
     return { ok = true, appearance = out }
+end)
+
+-- Face presets ------------------------------------------------------------------------------------
+-- Heritage, features, eyes, hair and head overlays, saved per character and shareable with a code.
+-- Loading only fills the editor; the look is saved and paid for through the normal purchase.
+
+local function canPreset(src)
+    local g = grant(src)
+    if g and (g.kind == 'surgeon' or g.kind == 'barber' or g.kind == 'pedmenu') then return true end
+    return near(src, Config.Shops.surgeon.locations, Config.ShopDistance + 2.0) or near(src, Config.Shops.barber.locations, Config.ShopDistance + 2.0)
+end
+
+local function ownPreset(d, id)
+    id = math.tointeger(tonumber(id))
+    return id and MySQL.single.await('SELECT * FROM rsg_face_presets WHERE id = ? AND citizenid = ?', { id, d.citizenid })
+end
+
+local function presetCount(d) return MySQL.scalar.await('SELECT COUNT(*) FROM rsg_face_presets WHERE citizenid = ?', { d.citizenid }) or 0 end
+
+local function presetCallback(name, fn)
+    Callback.register(name, function(src, data)
+        local a, d = current(src)
+        if not a or a.model then return { error = 'freemode_only' } end
+        if not canPreset(src) then return { error = 'too_far' } end
+        return fn(src, type(data) == 'table' and data or {}, a, d)
+    end)
+end
+
+presetCallback('presets', function(_, _, _, d)
+    return { list = MySQL.query.await('SELECT id, name, code FROM rsg_face_presets WHERE citizenid = ? ORDER BY name', { d.citizenid }), max = Config.MaxFacePresets }
+end)
+
+presetCallback('savePreset', function(_, data, _, d)
+    local label = cleanLabel(data.name)
+    if not label then return { error = 'invalid_name' } end
+    if presetCount(d) >= Config.MaxFacePresets then return { error = 'too_many' } end
+    local face = Appearance.cleanFace(data.appearance)
+    MySQL.insert.await('INSERT INTO rsg_face_presets (citizenid, name, data) VALUES (?, ?, ?)', { d.citizenid, label, json.encode(face) })
+    return { ok = true }
+end)
+
+presetCallback('loadPreset', function(_, data, _, d)
+    local row = ownPreset(d, data.id)
+    if not row then return { error = 'failed' } end
+    return { ok = true, face = Appearance.cleanFace(json.decode(row.data)) }
+end)
+
+presetCallback('renamePreset', function(_, data, _, d)
+    local label, row = cleanLabel(data.name), ownPreset(d, data.id)
+    if not label or not row then return { error = 'invalid_name' } end
+    MySQL.update.await('UPDATE rsg_face_presets SET name = ? WHERE id = ?', { label, row.id })
+    return { ok = true }
+end)
+
+presetCallback('deletePreset', function(_, data, _, d)
+    local row = ownPreset(d, data.id)
+    if row then MySQL.update.await('DELETE FROM rsg_face_presets WHERE id = ?', { row.id }) end
+    return { ok = true }
+end)
+
+presetCallback('sharePreset', function(_, data, _, d)
+    local row = ownPreset(d, data.id)
+    if not row then return { error = 'failed' } end
+    if row.code then return { ok = true, code = row.code } end
+    local code = newCode('rsg_face_presets')
+    MySQL.update.await('UPDATE rsg_face_presets SET code = ? WHERE id = ?', { code, row.id })
+    return { ok = true, code = code }
+end)
+
+presetCallback('importPreset', function(_, data, _, d)
+    local code = type(data.code) == 'string' and data.code:upper():match('^%s*([A-Z0-9]+)%s*$')
+    local row = code and #code <= 10 and MySQL.single.await('SELECT name, data FROM rsg_face_presets WHERE code = ?', { code })
+    if not row then return { error = 'bad_code' } end
+    if presetCount(d) >= Config.MaxFacePresets then return { error = 'too_many' } end
+    MySQL.insert.await('INSERT INTO rsg_face_presets (citizenid, name, data) VALUES (?, ?, ?)', { d.citizenid, row.name, json.encode(Appearance.cleanFace(json.decode(row.data))) })
+    return { ok = true }
 end)
 
 -- rsg-inventory runs this (server side only) when the outfit bag item is used.

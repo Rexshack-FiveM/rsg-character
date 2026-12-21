@@ -1,29 +1,94 @@
+:root{
+  --panel:rgba(14,17,24,.94);--card:#1a1f2c;--card2:#232a3a;--line:#303850;--text:#e8ecf3;--muted:#a3adbf;
+  --accent:#2dd4bf;--warn:#fb923c;--primary:#007a5a;--primary-hover:#00906a;--danger:#b84800;--danger-hover:#d05500;--focus:#2dd4bf;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Segoe UI,Arial,sans-serif;color:#eee;background:transparent;user-select:none}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;color:var(--text);background:transparent;user-select:none}
 [hidden]{display:none!important}
 #app{position:fixed;inset:0}
-#panel{position:fixed;top:3vh;bottom:3vh;left:2vw;width:380px;background:rgba(16,18,24,.93);border-radius:10px;padding:18px;display:flex;flex-direction:column;overflow-y:auto}
-h1{font-size:20px;margin-bottom:12px}h2{font-size:13px;margin:14px 0 6px;color:#f59e0b;text-transform:uppercase}
-.card{background:#232733;border-radius:8px;padding:12px;margin-bottom:8px}
-.card small{display:block;color:#9aa;margin:3px 0 8px}
-button{background:#f59e0b;color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin:0 6px 6px 0}
-button.alt{background:#343a4a;color:#eee}button.danger{background:#b84800;color:#fff}
-button.small{padding:5px 9px;font-size:12px}
-nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
-nav .tab{background:#232733;color:#bcc;margin:0;padding:6px 10px;font-size:12px}nav .tab.on{background:#f59e0b;color:#111}
-.content{flex:1;overflow-y:auto;padding-right:4px;min-height:120px}
-label{display:block;font-size:12px;color:#bcc;margin-top:8px}
-.row{display:flex;align-items:center;gap:6px;margin-top:6px}.row label{flex:1;margin:0}.row input,.row select{flex:1}
-.row button{margin:0}
-.stepper{display:flex;align-items:center;gap:4px}.stepper button{margin:0}
-.value{min-width:76px;text-align:center;font-size:12px;color:#eee}
-input,select{width:100%;margin-top:3px}
-input:not([type=range]):not([type=checkbox]),select{background:#232733;border:1px solid #3a4052;color:#eee;padding:7px;border-radius:6px}
-input[type=range]{accent-color:#f59e0b}
-.check{display:flex;align-items:center;gap:8px;margin:4px 0;color:#ddd}.check input{width:auto;margin:0;accent-color:#f59e0b}
-.tattoos{margin-top:8px}
-.tools{display:flex;flex-wrap:wrap;margin-top:10px;border-top:1px solid #2c3140;padding-top:10px}
-.price{font-size:14px;color:#f59e0b;margin:4px 0 8px;font-weight:600}
-.actions{display:flex}
-.error{color:#fb923c;font-size:12px;margin:6px 0}
-::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#3a4052;border-radius:3px}
+#panel{position:fixed;top:3vh;bottom:3vh;left:2vw;width:400px;max-width:96vw;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;overflow-y:auto;backdrop-filter:blur(8px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+h1{font-size:19px;font-weight:700;margin-bottom:10px;letter-spacing:.2px}
+h2{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.8px}
+small,.hint{color:var(--muted);font-size:12px}
+.hint{display:block;margin:4px 0 8px}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Buttons: bluish green with white text for the main action, vermillion for danger; text labels say which is which */
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--primary);color:#fff;border:1px solid transparent;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer;margin:0;transition:background .12s,transform .06s}
+button:hover{background:var(--primary-hover)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.alt{background:var(--card2);color:var(--text);border-color:var(--line)}
+button.alt:hover{background:#2c3550}
+button.danger{background:var(--danger);color:#fff}
+button.danger:hover{background:var(--danger-hover)}
+button.small{padding:5px 10px;font-size:12px}
+button.ghost{background:transparent;color:var(--muted);border-color:transparent}
+button.ghost:hover{background:var(--card2);color:var(--text)}
+button.ghost.off{color:var(--warn)}
+button.icon{width:30px;height:30px;padding:0;flex:none}
+button svg{flex:none}
+
+/* Tabs: icon over a short label, wrapped in a grid so nothing is hidden */
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:4px;margin-bottom:10px}
+nav .tab{flex-direction:column;gap:3px;background:var(--card);color:var(--muted);border-color:var(--line);padding:7px 2px;font-size:11px;font-weight:600}
+nav .tab:hover{background:var(--card2);color:var(--text)}
+nav .tab.on{background:var(--card2);color:var(--accent);border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+nav .tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.content{flex:1;overflow-y:auto;padding-right:4px;min-height:120px;display:flex;flex-direction:column;gap:8px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.group>h2{margin-bottom:4px}
+.group-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}
+.card strong{display:block;font-size:15px}
+.card small{display:block;margin:3px 0 8px}
+
+label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.row .lab,.colour .lab{flex:1;font-size:12px;color:var(--muted)}
+.row input,.row select{flex:1;margin:0}
+.stepper{display:flex;align-items:center;gap:4px}
+.value{min-width:70px;text-align:center;font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
+
+/* Sliders: label, value and reset on one line, the track below */
+.slide{margin-top:8px}
+.slide-head{display:flex;align-items:center;gap:6px;min-height:26px}
+.slide-head label{flex:1;margin:0}
+.slide-head output{font-size:12px;color:var(--text);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:20px;accent-color:var(--accent);background:transparent;cursor:pointer}
+
+input:not([type=range]):not([type=checkbox]),select{width:100%;margin-top:3px;background:#12161f;border:1px solid var(--line);color:var(--text);padding:7px 9px;border-radius:8px;font:inherit}
+input::placeholder{color:#7c879b}
+.check{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--text);font-size:13px}
+.check input{width:auto;margin:0;accent-color:var(--accent)}
+.tattoos{margin-top:8px;max-height:46vh;overflow-y:auto}
+
+/* Colour swatches: the chosen one has a ring and a tick, so it is not shown by colour alone */
+.colour{margin-top:8px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:4px;margin-top:5px}
+.swatch{width:100%;aspect-ratio:1;min-width:24px;padding:0;border-radius:6px;border:1px solid rgba(255,255,255,.18);position:relative;color:#fff}
+.swatch:hover{transform:scale(1.08)}
+.swatch.on{outline:2px solid #fff;outline-offset:1px;box-shadow:0 0 0 4px var(--accent)}
+.swatch svg{filter:drop-shadow(0 0 2px #000)}
+
+/* Camera, rotate, undo and reset */
+.tools{display:flex;flex-direction:column;gap:6px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.cams{display:flex;gap:3px}
+.cams .seg{flex:1;padding:5px 2px;font-size:11px}
+.cams .seg.on{background:var(--card2);color:var(--accent);border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.icons{display:flex;gap:4px;flex-wrap:wrap}
+
+.actions{display:flex;gap:8px;align-items:center}
+.actions.wrap{flex-wrap:wrap;margin-top:8px}
+.actions.bar{margin-top:10px}
+.actions.bar button{flex:1}
+.price{font-size:14px;color:var(--accent);margin:8px 0 0;font-weight:700;min-height:0}
+.price:empty{display:none}
+.error{color:var(--warn);font-size:12px;margin:6px 0;min-height:0}
+.error:empty{display:none}
+.grow{flex:1}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:480px){#panel{left:2vw;right:2vw;width:auto}}

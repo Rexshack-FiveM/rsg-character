@@ -1,5 +1,5 @@
 -- The appearance format, shared by the client and the server.
--- { v = 2, sex, model?, mother, father, mix, skin, features[20], eyes,
+-- { v = 2, sex, model?, mother, father, third, mix, thirdMix, skin, features[20], eyes,
 --   hair = { style, texture, colour, highlight }, overlays = { name = { style, opacity, colour, colour2 } },
 --   components = { part = { drawable, texture } }, props = { part = { drawable, texture } },
 --   tattoos = { 'collection:overlay' }, civilian? = { components, props } }
@@ -77,8 +77,8 @@ function Appearance.clean(a)
     local sex = int(a.sex, 0, 1)
     local out = {
         v = 2, sex = sex, model = type(a.model) == 'string' and pedModels[a.model] and a.model or nil,
-        mother = int(a.mother, 0, 45), father = int(a.father, 0, 45),
-        mix = num(a.mix, 0.0, 1.0), skin = num(a.skin, 0.0, 1.0), eyes = int(a.eyes, 0, 31),
+        mother = int(a.mother, 0, 45), father = int(a.father, 0, 45), third = int(a.third, 0, 45),
+        mix = num(a.mix, 0.0, 1.0), skin = num(a.skin, 0.0, 1.0), thirdMix = num(a.thirdMix, 0.0, 1.0), eyes = int(a.eyes, 0, 31),
         features = {}, overlays = {}, tattoos = {},
     }
     local f = type(a.features) == 'table' and a.features or {}
@@ -116,7 +116,8 @@ function Appearance.merge(saved, new, sections)
     local out = copy(saved)
     if sections.model then out.sex, out.model = new.sex, new.model end
     if sections.heritage then
-        out.mother, out.father, out.mix, out.skin, out.features = new.mother, new.father, new.mix, new.skin, new.features
+        out.mother, out.father, out.third, out.mix, out.skin, out.thirdMix, out.features =
+            new.mother, new.father, new.third, new.mix, new.skin, new.thirdMix, new.features
     end
     if sections.hair then out.hair, out.eyes, out.overlays = new.hair, new.eyes, new.overlays end
     if sections.clothes then out.components, out.props = new.components, new.props end
@@ -139,3 +140,18 @@ local function same(a, b)
     return true
 end
 Appearance.same = same
+
+-- The part of an appearance a saved face preset keeps: heritage, features, eyes, hair and head overlays.
+function Appearance.facePart(a)
+    return {
+        mother = a.mother, father = a.father, third = a.third, mix = a.mix, skin = a.skin, thirdMix = a.thirdMix,
+        eyes = a.eyes, features = copy(a.features), hair = copy(a.hair), overlays = copy(a.overlays),
+    }
+end
+
+-- Makes stored or received preset data safe.
+function Appearance.cleanFace(data)
+    local t = type(data) == 'table' and data or {}
+    t.v = 2
+    return Appearance.facePart(Appearance.clean(t))
+end

@@ -34,6 +34,11 @@ Shops check that the player is standing at one (unless opened with the `OpenShop
 ## Editor
 Tabs: Identity (creation only), Body, Heritage, Face (20 named features), Hair, Makeup (13 head overlays with opacity and colours), Clothes (10 components with variants), Accessories (hats, glasses, ears, watches, bracelets), Tattoos (775 game tattoos by zone, with search), Outfits. Limits are read from the game, so addon clothing shows up. Camera presets (face, torso, body, legs, feet), drag on the game view to turn the ped, scroll to zoom, a hands-up pose, a random outfit button, and face codes to copy a face as text and paste it back.
 
+Editor tools: undo (button or Ctrl+Z, 40 steps), reset this tab, a reset button on every heritage, face and opacity slider, random face, random outfit, and an eye button on every clothing part that takes it off and puts it back as it was. Hair and makeup colours are swatches when the game gives their RGB values (`GetPedHairRgbColor`, `GetPedMakeupRgbColor`, read once per editor open); otherwise they are numbered steppers. Heritage has a third parent (`third`) and its mix (`thirdMix`).
+
+## Face presets
+Tab Presets at the plastic surgeon, the barber and in /pedmenu (freemode characters only). A preset keeps heritage (with the third parent), the 20 face features, eyes, hair and the head overlays. Loading one only fills the editor: the look is saved and paid for by the normal Save, so shop prices and restrictions still apply, and a barber only takes the hair, eyes and overlays. Players can rename, delete and share a preset with an 8 character code that another player imports. `Config.MaxFacePresets` (10) limits how many a character has. The server checks the player is at a surgeon or barber, or has a shop grant, and cleans every preset on save and load. Presets are stored in `rsg_face_presets`; those of deleted characters are removed at start. Nothing is logged to Discord for presets.
+
 ## Outfits
 Saved at clothing shops, at the player's job clothing room, or anywhere for a few minutes after using the outfit bag. Players can save what they wear, wear, rename and delete outfits, and share one with an 8 character code that another player imports. Job clothing rooms also list the job's outfits for the player's grade, and a Civilian clothes button puts back what they wore before.
 
@@ -51,10 +56,10 @@ Commands: `/reloadskin` (everyone, puts the saved look back on), `/pedmenu [id]`
 rsg-inventory item `outfitbag` opens the outfit menu (server event `rsg-character:server:outfitBag`, not callable by clients).
 
 ## Appearance format
-`{ v = 2, sex, model?, mother, father, mix, skin, features[20], eyes, hair = { style, texture, colour, highlight }, overlays = { name = { style, opacity, colour, colour2 } }, components = { part = { drawable, texture } }, props = { part = { drawable, texture } }, tattoos = { 'collection:overlay' }, civilian? }`. Characters saved by 2.1 are converted when they log in.
+`{ v = 2, sex, model?, mother, father, third, mix, thirdMix, skin, features[20], eyes, hair = { style, texture, colour, highlight }, overlays = { name = { style, opacity, colour, colour2 } }, components = { part = { drawable, texture } }, props = { part = { drawable, texture } }, tattoos = { 'collection:overlay' }, civilian? }`. Characters saved by 2.1 are converted when they log in.
 
 ## Database
-Uses `rsg_characters` through rsg-core, and `rsg_outfits` (created at start; `sql/rsg-character.sql` is the manual option, and the txAdmin recipe imports it). Outfits of deleted characters are removed.
+Uses `rsg_characters` through rsg-core, `rsg_outfits` and `rsg_face_presets` (created at start; `sql/rsg-character.sql` is the manual option, and the txAdmin recipe imports it). Outfits and face presets of deleted characters are removed.
 
 ## Languages
 en, de, el, es, fr, ja, nl, pl, pt-br, ro

@@ -113,7 +113,7 @@ local function outfitCall(name)
         cb(type(result) == 'table' and result or { error = L('failed') })
     end)
 end
-for _, name in ipairs({ 'outfits', 'saveOutfit', 'wearOutfit', 'renameOutfit', 'deleteOutfit', 'shareOutfit', 'importOutfit', 'wearJobOutfit', 'wearCivilian' }) do
+for _, name in ipairs({ 'outfits', 'saveOutfit', 'wearOutfit', 'renameOutfit', 'deleteOutfit', 'shareOutfit', 'importOutfit', 'wearJobOutfit', 'wearCivilian', 'presets', 'savePreset', 'loadPreset', 'renamePreset', 'deletePreset', 'sharePreset', 'importPreset' }) do
     outfitCall(name)
 end
 

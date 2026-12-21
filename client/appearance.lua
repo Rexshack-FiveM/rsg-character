@@ -37,7 +37,7 @@ local function apply(a)
     loadModel(a.model or Config.Models[a.sex + 1])
     local ped = PlayerPedId()
     if not a.model then
-        SetPedHeadBlendData(ped, a.mother, a.father, 0, a.mother, a.father, 0, a.mix, a.skin, 0.0, false)
+        SetPedHeadBlendData(ped, a.mother, a.father, a.third, a.mother, a.father, a.third, a.mix, a.skin, a.thirdMix, false)
         for i = 1, 20 do SetPedFaceFeature(ped, i - 1, a.features[i]) end
         SetPedComponentVariation(ped, 2, a.hair[1], a.hair[2], 0)
         SetPedHairColor(ped, a.hair[3], a.hair[4])
@@ -124,6 +124,28 @@ local function focusLoop()
     end)
 end
 
+-- RGB values of the hair and makeup colour ids, for the colour swatches. If the game build has no such
+-- native, the lists stay empty and the editor falls back to numbered steppers.
+local colourList
+local function colours()
+    if colourList then return colourList end
+    colourList = { hair = {}, makeup = {} }
+    local function collect(fn, count, out)
+        if type(fn) ~= 'function' then return end
+        for i = 0, count - 1 do
+            local ok, r, g, b = pcall(fn, i)
+            if not ok or type(r) ~= 'number' or type(g) ~= 'number' or type(b) ~= 'number' then
+                for k in pairs(out) do out[k] = nil end
+                return
+            end
+            out[i + 1] = { r, g, b }
+        end
+    end
+    collect(GetPedHairRgbColor, GetNumHairColors(), colourList.hair)
+    collect(GetPedMakeupRgbColor, GetNumMakeupColors(), colourList.makeup)
+    return colourList
+end
+
 local tattooList
 local function tattoos()
     if tattooList then return tattooList end
@@ -153,7 +175,9 @@ function Editor.show(opts)
         action = 'editor', mode = opts.mode, kind = opts.kind, sections = opts.sections, appearance = Editor.saved,
         limits = limits(), price = opts.price, blocked = Callback.await('blocked') or {}, tattoos = opts.sections.tattoos and tattoos() or nil,
         peds = opts.sections.model and Config.Peds or nil, starters = opts.starters, extra = opts.extra,
-        outfits = opts.outfits, focus = focus, locale = LocaleTable(),
+        outfits = opts.outfits, focus = focus, locale = LocaleTable(), bare = Config.Bare, colours = colours(),
+        presets = opts.mode ~= 'create' and (opts.sections.heritage or opts.sections.hair) and not Editor.saved.model or false,
+        maxPresets = Config.MaxFacePresets,
     })
 end
 

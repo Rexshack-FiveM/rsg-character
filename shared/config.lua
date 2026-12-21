@@ -46,6 +46,8 @@ Config.Shops = {
 
 -- Saved outfits can be worn and saved at clothing shops, clothing rooms and with the outfit bag.
 Config.MaxOutfits = 20
+-- Face presets are saved and loaded at the plastic surgeon and barber (and /pedmenu). Per character.
+Config.MaxFacePresets = 10
 Config.OutfitBagItem = 'outfitbag' -- rsg-inventory item that opens the outfit menu; false to turn off
 Config.OutfitBagMinutes = 5 -- how long a used bag lets the player change outfits
 
