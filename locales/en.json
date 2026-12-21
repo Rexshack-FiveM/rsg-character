@@ -155,5 +155,6 @@
   "rotate_left": "Rotate left",
   "rotate_right": "Rotate right",
   "pose": "Pose",
-  "cameras": "Camera"
+  "cameras": "Camera",
+  "coupon_free": "free with coupon"
 }

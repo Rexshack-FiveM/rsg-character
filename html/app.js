@@ -535,7 +535,7 @@ function cost() {
   }
   return JSON.stringify(ed.a) === JSON.stringify(ed.saved) ? 0 : ed.price
 }
-function updatePrice() { if (priceLine) priceLine.textContent = ed.mode === 'shop' ? `${t('price')}: $${cost()}` : '' }
+function updatePrice() { if (priceLine) priceLine.textContent = ed.mode === 'shop' ? `${t('price')}: $${cost()}${ed.coupon ? ' (' + t('coupon_free') + ')' : ''}` : '' }
 // The camera buttons show which one is on with a ring and aria-pressed, not by colour alone.
 function markFocus() { focusButtons.forEach(([name, b]) => { const on = ed && ed.focus === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)) }) }
 
@@ -592,7 +592,7 @@ function openEditor(data) {
   view = 'editor'
   ed = {
     mode: data.mode, kind: data.kind, sections: data.sections || {}, a: norm(data.appearance), saved: norm(data.appearance),
-    limits: data.limits, price: data.price || 0, blocked: data.blocked || [], tattoos: data.tattoos || [], peds: data.peds,
+    limits: data.limits, price: data.price || 0, coupon: !!data.coupon, blocked: data.blocked || [], tattoos: data.tattoos || [], peds: data.peds,
     starters: data.starters ? { 0: data.starters[0], 1: data.starters[1] } : { 0: [], 1: [] }, outfits: !!data.outfits,
     extra: data.extra || {}, focus: data.focus, identity: { first: '', last: '', dob: '1995-01-01' }, tab: null,
     history: [], stash: {}, bare: data.bare || {}, colours: data.colours || { hair: [], makeup: [] }, presets: !!data.presets,

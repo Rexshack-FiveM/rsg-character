@@ -12,6 +12,9 @@ See DOCS.md for the API.
 
 ESC leaves the creator and returns to the character list, and closes a shop without paying.
 
+## What's new in 2.5.0
+- **Clothing coupon:** the rsg-inventory item `clothing_coupon` (`Config.CouponItem`, the Lucky Wheel in rsg-casino gives it) pays for one outfit at a clothing store. The store shows the price as free with the coupon, and the server takes one coupon when the outfit is bought (only when something changed). Redemptions are logged to Discord (channel `character`, event `coupon`, switch `Config.LogCoupon`). Barber, surgeon and tattoo shops do not take it. New locale key `coupon_free` in all 10 languages. Untested in game.
+
 ## What's new in 2.4.0
 - New look: icon tabs, SVG icons, sliders with value read-outs and a reset button each, colour swatches for hair and makeup colours (numbered steppers if the game build gives no RGB values), visible focus rings and labelled icon buttons.
 - Undo (button or Ctrl+Z, 40 steps), reset this tab, random face, and an eye button on every clothing part to take it off and put it back.

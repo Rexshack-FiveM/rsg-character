@@ -48,9 +48,11 @@ local function openShop(kind, price)
     a = Appearance.clean(a)
     if not Config.Shops[kind] then return end
     if a.model and kind ~= 'clothing' then return exports['rsg-core']:Notify(L('freemode_only')) end
+    local coupon = false
+    if not price and kind == 'clothing' and Config.CouponItem and Callback.await('hasCoupon') then coupon = true end
     Editor.show({
-        mode = 'shop', kind = kind, appearance = a, sections = Appearance.ShopSections[kind],
-        price = price or Config.Shops[kind].price, outfits = kind == 'clothing',
+        mode = 'shop', kind = kind, appearance = a, sections = Appearance.ShopSections[kind], coupon = coupon,
+        price = coupon and 0 or price or Config.Shops[kind].price, outfits = kind == 'clothing',
         focus = (kind == 'barber' or kind == 'surgeon') and 'face' or 'body',
     })
 end

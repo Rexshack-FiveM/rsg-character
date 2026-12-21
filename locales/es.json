@@ -155,5 +155,6 @@
   "rotate_left": "Girar a la izquierda",
   "rotate_right": "Girar a la derecha",
   "pose": "Pose",
-  "cameras": "Cámara"
+  "cameras": "Cámara",
+  "coupon_free": "gratis con cupón"
 }

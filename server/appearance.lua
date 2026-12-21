@@ -129,6 +129,10 @@ Callback.register('purchase', function(src, kind, data)
     end
     if Appearance.same(out, cur) then price = 0 end
     price = Economy.Price('service', price) -- multipliers and sales tax from the economy
+    local coupon = false
+    if price > 0 and kind == 'clothing' and Config.CouponItem and exports['rsg-inventory']:RemoveItem(src, Config.CouponItem, 1) == true then
+        price, coupon = 0, true -- the coupon pays for this outfit
+    end
     if price > 0 and not pay(src, price) then return { error = 'no_money' } end
     if price > 0 then Economy.Collect(price, 'sales tax: appearance') end
     if g and (g.kind == kind or kind == 'pedmenu') then grants[src] = nil end
@@ -136,7 +140,25 @@ Callback.register('purchase', function(src, kind, data)
     if Config.LogAppearance and price > 0 then
         core:Log('character', 'appearance', { src = src, title = 'Appearance purchase', fields = { { name = 'Shop', value = kind }, { name = 'Price', value = '$' .. price } } })
     end
-    return { ok = true, appearance = out, paid = price }
+    if coupon and Config.LogCoupon then
+        core:Log('character', 'coupon', { src = src, title = 'Clothing coupon redeemed', level = 'info', fields = { { name = 'Item', value = Config.CouponItem } } })
+    end
+    return { ok = true, appearance = out, paid = price, coupon = coupon }
+end)
+
+-- Does the player hold a coupon? Only used to show the price as free; the purchase checks and takes it again.
+Callback.register('hasCoupon', function(src)
+    return Config.CouponItem and (exports['rsg-inventory']:GetItemCount(src, Config.CouponItem) or 0) > 0 or false
+end)
+
+-- The coupon item is created the first time the resource runs (also seeded by rsg-inventory's items sql).
+CreateThread(function()
+    Wait(2000)
+    if not Config.CouponItem or GetResourceState('rsg-inventory') ~= 'started' then return end
+    local ok, row = pcall(MySQL.scalar.await, 'SELECT name FROM rsg_items WHERE name = ?', { Config.CouponItem })
+    if ok and not row then
+        exports['rsg-inventory']:AddItemDefinition(Config.CouponItem, { label = 'Clothing coupon', weight = 10, stack = 20, description = 'Hand it in at a clothing store for a free outfit.' })
+    end
 end)
 
 -- Outfits ---------------------------------------------------------------------------------------

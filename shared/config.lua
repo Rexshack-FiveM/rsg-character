@@ -76,4 +76,6 @@ Config.Peds = { 'a_m_y_hipster_01', 'a_f_y_hipster_01', 'a_m_m_beach_01', 'a_f_y
 Config.PedMenuMinutes = 10 -- how long a /pedmenu grant lasts
 
 -- Discord log (rsg-core webhook channel "character"): characters created and deleted.
+Config.CouponItem = 'clothing_coupon' -- rsg-inventory item: one coupon pays for one clothing store outfit (the Lucky Wheel gives them); false to turn off
+Config.LogCoupon = true -- log every coupon that is redeemed
 Config.LogAppearance = false -- also log paid appearance changes (clothing, barber, tattoo shops)

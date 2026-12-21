@@ -77,3 +77,6 @@ Entries are embeds with the player, character, job, Discord mention, license and
 
 ## Colour blindness
 Good and bad states use a teal and an orange (and a vermillion for solid buttons with white text) instead of green and red, so they stay apart for red-green colour blindness. State is also shown by a sign, symbol, label or position, not by colour alone.
+
+## Clothing coupon (2.5.0)
+Item `clothing_coupon` (`Config.CouponItem`; created on start if missing and seeded by rsg-inventory's items sql). In the `purchase` callback, for the clothing store only and only when the price is above 0 (something changed), the server removes one coupon with `RemoveItem` and charges nothing; if the removal fails the normal price is paid. The client only asks the callback `hasCoupon` to show the price as free; it is never trusted. Logged to the `character` Discord channel as `coupon` when `Config.LogCoupon` is on. Grants with their own price (`OpenShop`) and other shop kinds do not use it.

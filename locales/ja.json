@@ -155,5 +155,6 @@
   "rotate_left": "左に回転",
   "rotate_right": "右に回転",
   "pose": "ポーズ",
-  "cameras": "カメラ"
+  "cameras": "カメラ",
+  "coupon_free": "クーポンで無料"
 }

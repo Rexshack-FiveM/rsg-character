@@ -177,7 +177,7 @@ function Editor.show(opts)
         peds = opts.sections.model and Config.Peds or nil, starters = opts.starters, extra = opts.extra,
         outfits = opts.outfits, focus = focus, locale = LocaleTable(), bare = Config.Bare, colours = colours(),
         presets = opts.mode ~= 'create' and (opts.sections.heritage or opts.sections.hair) and not Editor.saved.model or false,
-        maxPresets = Config.MaxFacePresets,
+        maxPresets = Config.MaxFacePresets, coupon = opts.coupon or false,
     })
 end
 
