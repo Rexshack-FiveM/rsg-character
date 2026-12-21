@@ -27,3 +27,6 @@ Feature ideas come from [illenium-appearance](https://github.com/iLLeniumStudios
 ## Discord log
 Uses the shared webhook system of rsg-core, channel `character`. Set `set rsg_webhook_character "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Characters created and deleted (deletion is an alert), and optionally paid appearance changes (`Config.LogAppearance`).
+
+## Notifications (2.6.0)
+Messages to the player now use rsg-core's notification system (needs rsg-core 2.11.0 or newer): each one has a type (info, success, warning or error) and, where it helps, an icon, and players can review them with `/notifications` or silence the quiet ones with `/dnd`. No settings or behaviour changed.

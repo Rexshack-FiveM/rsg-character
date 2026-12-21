@@ -238,7 +238,7 @@ RegisterNUICallback('purchase', function(data, cb)
     Editor.saved = result.appearance
     Editor.close(false)
     apply(result.appearance)
-    exports['rsg-core']:Notify(result.paid and result.paid > 0 and L('paid', result.paid) or L('saved'))
+    exports['rsg-core']:Notify({ description = result.paid and result.paid > 0 and L('paid', result.paid) or L('saved'), type = 'success', icon = result.paid and result.paid > 0 and 'money' or nil })
     cb({ ok = true })
 end)
 

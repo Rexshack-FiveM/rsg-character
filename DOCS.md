@@ -80,3 +80,6 @@ Good and bad states use a teal and an orange (and a vermillion for solid buttons
 
 ## Clothing coupon (2.5.0)
 Item `clothing_coupon` (`Config.CouponItem`; created on start if missing and seeded by rsg-inventory's items sql). In the `purchase` callback, for the clothing store only and only when the price is above 0 (something changed), the server removes one coupon with `RemoveItem` and charges nothing; if the removal fails the normal price is paid. The client only asks the callback `hasCoupon` to show the price as free; it is never trusted. Logged to the `character` Discord channel as `coupon` when `Config.LogCoupon` is on. Grants with their own price (`OpenShop`) and other shop kinds do not use it.
+
+## Notifications (2.6.0)
+Messages to the player now use rsg-core's notification system (needs rsg-core 2.11.0 or newer): each one has a type (info, success, warning or error) and, where it helps, an icon, and players can review them with `/notifications` or silence the quiet ones with `/dnd`. No settings or behaviour changed.

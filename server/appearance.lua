@@ -381,7 +381,7 @@ RegisterCommand('pedmenu', function(src, args)
     local a = target ~= 0 and current(target)
     if not a then
         if src == 0 then return print(L('usage', '/pedmenu [id]')) end
-        return TriggerClientEvent('rsg-core:client:notify', src, L('usage', '/pedmenu [id]'))
+        return exports['rsg-core']:Notify(src, L('usage', '/pedmenu [id]'), 'warn')
     end
     grants[target] = { kind = 'pedmenu', price = 0, expires = os.time() + Config.PedMenuMinutes * 60 }
     TriggerClientEvent('rsg-character:client:pedmenu', target, a)

@@ -47,7 +47,7 @@ local function openShop(kind, price)
     if not a or Editor.open or IsEntityDead(PlayerPedId()) then return end
     a = Appearance.clean(a)
     if not Config.Shops[kind] then return end
-    if a.model and kind ~= 'clothing' then return exports['rsg-core']:Notify(L('freemode_only')) end
+    if a.model and kind ~= 'clothing' then return exports['rsg-core']:Notify(L('freemode_only'), 'warn') end
     local coupon = false
     if not price and kind == 'clothing' and Config.CouponItem and Callback.await('hasCoupon') then coupon = true end
     Editor.show({
