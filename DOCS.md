@@ -87,3 +87,8 @@ Messages to the player now use rsg-core's notification system (needs rsg-core 2.
 ## 2.6.1: fixes
 
 - Deleting a character also deletes its saved face presets straight away (before, they stayed until the next restart).
+
+## 2.6.2: fixes
+
+- Players are no longer invincible while a clothing shop, wardrobe or `/pedmenu` is open. It could be used to escape a fight, and the anti-cheat saw it as god mode. The screen closes when the player dies, as before.
+- Unused code removed.

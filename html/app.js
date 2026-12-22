@@ -1,5 +1,5 @@
 const panel = document.getElementById('panel'), app = document.getElementById('app')
-let state = { locale: {} }, view = 'list', busy = false, ed = null
+let state = { locale: {} }, busy = false, ed = null
 const t = k => state.locale[k] || k
 const post = (name, data = {}) => fetch(`https://${GetParentResourceName()}/${name}`, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
@@ -79,7 +79,6 @@ const iconButton = (ic, label, onclick, className = '') =>
 // Character list ------------------------------------------------------------------------------
 
 function list() {
-  view = 'list'
   ed = null
   panel.replaceChildren(el('h1', { textContent: t('characters') }))
   for (let s = 1; s <= state.slots; s++) {
@@ -589,7 +588,6 @@ function render() {
 
 function openEditor(data) {
   state.locale = data.locale || state.locale
-  view = 'editor'
   ed = {
     mode: data.mode, kind: data.kind, sections: data.sections || {}, a: norm(data.appearance), saved: norm(data.appearance),
     limits: data.limits, price: data.price || 0, coupon: !!data.coupon, blocked: data.blocked || [], tattoos: data.tattoos || [], peds: data.peds,
@@ -629,6 +627,6 @@ document.addEventListener('keydown', e => {
 window.addEventListener('message', ({ data }) => {
   if (data.action === 'open') { state = data; app.hidden = false; list() }
   if (data.action === 'editor') openEditor(data)
-  if (data.action === 'closeEditor') { if (ed && ed.mode !== 'create') { ed = null; view = 'list'; app.hidden = true } }
-  if (data.action === 'close') { ed = null; view = 'list'; app.hidden = true }
+  if (data.action === 'closeEditor') { if (ed && ed.mode !== 'create') { ed = null; app.hidden = true } }
+  if (data.action === 'close') { ed = null; app.hidden = true }
 })

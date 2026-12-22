@@ -164,7 +164,6 @@ function Editor.show(opts)
     focus, zoom = opts.focus or 'body', 1.0
     if opts.mode ~= 'create' then
         FreezeEntityPosition(ped, true)
-        SetEntityInvincible(ped, true)
         ClearPedTasksImmediately(ped)
     end
     apply(Editor.saved)
@@ -193,7 +192,6 @@ function Editor.close(restore)
     local ped = PlayerPedId()
     Editor.stage = nil
     FreezeEntityPosition(ped, false)
-    SetEntityInvincible(ped, false)
     RenderScriptCams(false, true, 500, true, true)
     if cam then DestroyCam(cam, false) cam = nil end
     DisplayRadar(true)
