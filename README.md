@@ -30,3 +30,7 @@ Characters created and deleted (deletion is an alert), and optionally paid appea
 
 ## Notifications (2.6.0)
 Messages to the player now use rsg-core's notification system (needs rsg-core 2.11.0 or newer): each one has a type (info, success, warning or error) and, where it helps, an icon, and players can review them with `/notifications` or silence the quiet ones with `/dnd`. No settings or behaviour changed.
+
+## 2.6.1: fixes
+
+- Deleting a character also deletes its saved face presets straight away (before, they stayed until the next restart).

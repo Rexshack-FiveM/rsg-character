@@ -51,6 +51,7 @@ Callback.register('delete', function(src, citizenid)
     local ok = exports['rsg-core']:DeleteCharacter(src, citizenid)
     if ok then
         MySQL.update('DELETE FROM rsg_outfits WHERE citizenid = ?', { citizenid })
+        MySQL.update('DELETE FROM rsg_face_presets WHERE citizenid = ?', { citizenid })
         exports['rsg-core']:Log('character', 'delete', { src = src, title = 'Character deleted', level = 'alert', fields = { { name = 'Citizen ID', value = citizenid:sub(1, 12) } } })
     end
     return ok
