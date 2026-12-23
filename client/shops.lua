@@ -25,14 +25,18 @@ local function addBlips()
     end
 end
 
+-- Only made again when the job changes: the record changes with every dollar and every item.
+local builtFor
 local function buildPoints(data)
-    points = {}
+    local job = data and data.job.name
+    if job == builtFor then return end
+    points, builtFor = {}, job
     if not data then return end
     for kind, shop in pairs(Config.Shops) do
         for _, loc in ipairs(shop.locations) do points[#points + 1] = { coords = loc, kind = kind, label = L('shop_' .. kind) } end
     end
     for _, room in ipairs(Config.ClothingRooms) do
-        if room.job == data.job.name then points[#points + 1] = { coords = room.coords, kind = 'room', label = L('clothing_room') } end
+        if room.job == job then points[#points + 1] = { coords = room.coords, kind = 'room', label = L('clothing_room') } end
     end
 end
 AddEventHandler('rsg-core:client:dataChanged', buildPoints)

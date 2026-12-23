@@ -92,3 +92,8 @@ Messages to the player now use rsg-core's notification system (needs rsg-core 2.
 
 - Players are no longer invincible while a clothing shop, wardrobe or `/pedmenu` is open. It could be used to escape a fight, and the anti-cheat saw it as god mode. The screen closes when the player dies, as before.
 - Unused code removed.
+
+## 2.6.3: fixes
+
+- The editor no longer opens on a player who was knocked out while it was loading.
+- The list of shop markers is only worked out again when the job changes.

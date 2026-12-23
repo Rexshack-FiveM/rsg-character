@@ -170,9 +170,11 @@ function Editor.show(opts)
     camera(opts.mode ~= 'create')
     DisplayRadar(false)
     if opts.mode ~= 'create' then focusLoop() end
+    local blocked = Callback.await('blocked') or {}
+    if not Editor.open then return end -- closed (the player died) while the server answered
     SendNUIMessage({
         action = 'editor', mode = opts.mode, kind = opts.kind, sections = opts.sections, appearance = Editor.saved,
-        limits = limits(), price = opts.price, blocked = Callback.await('blocked') or {}, tattoos = opts.sections.tattoos and tattoos() or nil,
+        limits = limits(), price = opts.price, blocked = blocked, tattoos = opts.sections.tattoos and tattoos() or nil,
         peds = opts.sections.model and Config.Peds or nil, starters = opts.starters, extra = opts.extra,
         outfits = opts.outfits, focus = focus, locale = LocaleTable(), bare = Config.Bare, colours = colours(),
         presets = opts.mode ~= 'create' and (opts.sections.heritage or opts.sections.hair) and not Editor.saved.model or false,
