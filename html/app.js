@@ -424,11 +424,11 @@ async function outfitsTab(holder) {
       buttons: [button(t('wear'), () => act('wearOutfit', { id: o.id }), '', 'clothes'), button(t('share'), () => act('shareOutfit', { id: o.id }), 'alt', 'share'), del],
     })
   })
-  holder.replaceChildren(
+  holder.replaceChildren(...[
     error,
     jobs.length ? group(t('job_outfits'), el('div', { className: 'actions wrap' }, ...jobs.map(j => button(j.label, () => act('wearJobOutfit', { index: j.index }), 'alt')))) : null,
     r.civilian ? el('div', { className: 'actions wrap' }, button(t('civilian_clothes'), () => act('wearCivilian'), 'alt')) : null,
-    group(`${t('my_outfits')} (${outfits.length}/${r.max})`, ...rows, ...saveImportRows(act, 'saveOutfit', 'importOutfit', t('outfit_name'))))
+    group(`${t('my_outfits')} (${outfits.length}/${r.max})`, ...rows, ...saveImportRows(act, 'saveOutfit', 'importOutfit', t('outfit_name')))].filter(Boolean))
 }
 
 // Puts a loaded face preset into the editor, only for the parts this place may change.

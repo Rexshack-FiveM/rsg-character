@@ -97,3 +97,6 @@ Messages to the player now use rsg-core's notification system (needs rsg-core 2.
 
 - The editor no longer opens on a player who was knocked out while it was loading.
 - The list of shop markers is only worked out again when the job changes.
+
+## 2.6.4: fix
+The outfits page no longer shows the word "null" when there are no job outfits or civilian clothes.
