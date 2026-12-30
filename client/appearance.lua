@@ -64,6 +64,7 @@ local function apply(a)
             if overlay ~= '' then AddPedDecorationFromHashes(ped, joaat(t[2]), joaat(overlay)) end
         end
     end
+    WearWork(a) -- client/work.lua
 end
 Editor.apply = apply
 

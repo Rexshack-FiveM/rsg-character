@@ -67,6 +67,29 @@ Config.JobOutfits = {
     },
 }
 
+-- Work clothes: put on by themselves while a player is at work, and taken off again afterwards. Never saved.
+-- resource, duty: the resource and its server export that says whether a player is at work.
+-- [0] is for men, [1] for women. Parts that are not listed stay as the player has them.
+-- outfit: one of the game's own outfits by name; the parts next to it are used when the game does not have it.
+Config.WorkClothes = {
+    Enabled = true,
+    Always = { components = { accessory = { 0, 0 }, armour = { 0, 0 }, decals = { 0, 0 } } }, -- things that would stick through the clothes
+    Jobs = {
+        garbage = { resource = 'rsg-garbage', duty = 'IsOnRound', -- green overalls. Second number of torso and legs: 0 red, 1 black, 2 green, 3 blue
+            [0] = { components = { torso = { 65, 2 }, undershirt = { 15, 0 }, arms = { 4, 0 }, legs = { 38, 2 }, shoes = { 25, 0 } } },
+            [1] = { components = { torso = { 59, 2 }, undershirt = { 14, 0 }, arms = { 3, 0 }, legs = { 38, 2 }, shoes = { 25, 0 } } },
+        },
+        forklift = { resource = 'rsg-forklift', duty = 'IsOnShift', -- reflective vest (it is an undershirt). Second number: 0 yellow, 1 orange
+            [0] = { components = { torso = { 56, 0 }, undershirt = { 59, 0 }, arms = { 0, 0 }, legs = { 36, 0 }, shoes = { 25, 0 } } },
+            [1] = { components = { torso = { 49, 0 }, undershirt = { 36, 0 }, arms = { 14, 0 }, legs = { 35, 0 }, shoes = { 25, 0 } } },
+        },
+        pizza = { resource = 'rsg-pizza', duty = 'IsOnShift', -- the game's Pizza This... outfit, or else a pizza hoodie
+            [0] = { outfit = 'DLC_MP_SUM24_M_OUTFIT_0', components = { torso = { 279, 10 }, undershirt = { 15, 0 }, arms = { 4, 0 } } },
+            [1] = { outfit = 'DLC_MP_SUM24_F_OUTFIT_0', components = { torso = { 292, 10 }, undershirt = { 14, 0 }, arms = { 3, 0 } } },
+        },
+    },
+}
+
 -- Clothing only some players may pick. Allowed if the player has one of the jobs (at that grade or
 -- higher) or the ace. Example: { sex = 0, part = 'torso', drawables = { 55 }, jobs = { police = 0 }, ace = 'rsg.vip' }
 Config.Restricted = {}

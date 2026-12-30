@@ -100,3 +100,15 @@ Messages to the player now use rsg-core's notification system (needs rsg-core 2.
 
 ## 2.6.4: fix
 The outfits page no longer shows the word "null" when there are no job outfits or civilian clothes.
+
+## Work clothes (2.7.0)
+Players at work in one of the jobs in `Config.WorkClothes.Jobs` wear that job's clothes. Now: `garbage` (during a round), `forklift` and `pizza` (during a shift).
+
+- **When:** once a second `server/work.lua` asks the job's own export (`resource`, `duty`) whether the player is at work, and sets the player's state bag `rsg_work` to the job or nil. The job resources have no code for it, so any reason a shift ends also takes the clothes off.
+- **How:** `client/work.lua` puts the clothes on over the saved look at the end of every `Editor.apply`. They are never saved: after a logout, a crash or a restart the player has their own clothes. The clothing shop and the outfits page show and save the player's own clothes; the work clothes come back when the page closes.
+- **Another job:** add a line to `Config.WorkClothes.Jobs` with the job name from rsg-core, `resource`, `duty`, and the parts for `[0]` (men) and `[1]` (women) as `{ drawable, texture }`. Parts not listed stay as they are.
+- **Game outfits:** `outfit` is the name of an outfit of the game. The client looks its parts up and prints them once in the F8 console. When it is not found, the parts next to it are worn, and F8 says so.
+- Players with a ped model from `/pedmenu` keep their look. `Enabled = false` turns it all off.
+- Nothing is logged to Discord: the jobs log their own shifts.
+
+Check in game: sleeves and hands of all three outfits for men and women, the vest over the shirt, and what F8 says about the pizza outfit.

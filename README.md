@@ -12,6 +12,9 @@ See DOCS.md for the API.
 
 ESC leaves the creator and returns to the character list, and closes a shop without paying.
 
+## What's new in 2.7.0
+- **Work clothes:** garbage collectors get overalls, forklift drivers a reflective vest and pizza riders the game's own Pizza This... outfit, by themselves when they start work. Their own clothes come back when they stop. Outfits and jobs are in `Config.WorkClothes`. Not yet tested in game.
+
 ## What's new in 2.5.0
 - **Clothing coupon:** the rsg-inventory item `clothing_coupon` (`Config.CouponItem`, the Lucky Wheel in rsg-casino gives it) pays for one outfit at a clothing store. The store shows the price as free with the coupon, and the server takes one coupon when the outfit is bought (only when something changed). Redemptions are logged to Discord (channel `character`, event `coupon`, switch `Config.LogCoupon`). Barber, surgeon and tattoo shops do not take it. New locale key `coupon_free` in all 10 languages. Untested in game.
 
