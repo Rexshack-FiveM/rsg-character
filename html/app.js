@@ -111,10 +111,11 @@ const FOCUS = ['face', 'torso', 'body', 'legs', 'feet']
 let refreshers = [], sending = false, queued = false, undoButton = null, uid = 0
 
 // Sends the look to the game, one request at a time, and refreshes the steppers with the new limits.
+// On the tattoo page it also sends the body part, so the game can take off the clothes that cover it.
 async function preview() {
   if (sending) { queued = true; return }
   sending = true
-  const r = await post('preview', { appearance: ed.a })
+  const r = await post('preview', { appearance: ed.a, zone: ed.tab === 'tattoos' ? ed.tattooZone || 'torso' : undefined })
   sending = false
   if (!ed) return
   if (r && r.limits) ed.limits = r.limits
@@ -361,7 +362,7 @@ const clothesTab = () => COMPONENTS.map(p => pieceRows(false, p))
 const accessoriesTab = () => PROPS.map(p => pieceRows(true, p))
 
 function tattoosTab() {
-  const zone = el('select', { onchange: () => fill(), 'aria-label': t('tab_tattoos') }, ...['torso', 'head', 'left_arm', 'right_arm', 'left_leg', 'right_leg'].map(z => el('option', { value: z, textContent: t(`zone_${z}`) })))
+  const zone = el('select', { onchange: () => { fill(); preview() }, 'aria-label': t('tab_tattoos') }, ...['torso', 'head', 'left_arm', 'right_arm', 'left_leg', 'right_leg'].map(z => el('option', { value: z, textContent: t(`zone_${z}`) })))
   zone.value = ed.tattooZone || 'torso'
   const search = el('input', { placeholder: t('search'), 'aria-label': t('search'), oninput: () => fill() })
   const box = el('div', { className: 'tattoos' })
@@ -538,6 +539,14 @@ function updatePrice() { if (priceLine) priceLine.textContent = ed.mode === 'sho
 // The camera buttons show which one is on with a ring and aria-pressed, not by colour alone.
 function markFocus() { focusButtons.forEach(([name, b]) => { const on = ed && ed.focus === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)) }) }
 
+// Clothes come off on the tattoo page and go back on when leaving it.
+function openTab(name) {
+  const redress = ed.tab !== name && (ed.tab === 'tattoos' || name === 'tattoos')
+  ed.tab = name
+  render()
+  if (redress) preview()
+}
+
 function render() {
   if (!ed) return
   refreshers = []
@@ -575,7 +584,7 @@ function render() {
     el('h1', { textContent: title }),
     el('nav', { role: 'tablist' }, ...names.map(name => el('button', {
       type: 'button', className: name === ed.tab ? 'tab on' : 'tab', role: 'tab', 'aria-selected': String(name === ed.tab),
-      title: t(`tab_${name}`), onclick: () => { ed.tab = name; render() },
+      title: t(`tab_${name}`), onclick: () => openTab(name),
     }, icon(name, 18), el('span', { textContent: t(`tab_${name}`) })))),
     content, tools, error, priceLine,
     el('div', { className: 'actions bar' },
@@ -597,6 +606,7 @@ function openEditor(data) {
   }
   app.hidden = false
   render()
+  if (ed.tab === 'tattoos') preview()
 }
 
 // Drag on the game view to turn the ped, scroll to zoom.

@@ -68,6 +68,17 @@ local function apply(a)
 end
 Editor.apply = apply
 
+-- A copy of the look without the clothes that cover a tattoo zone. Only for the preview, never saved.
+local function undress(a, zone)
+    local off = Config.TattooUndress[zone]
+    a = Appearance.clean(a)
+    if not off or a.model then return a end
+    local bare = Config.Bare[a.sex] or {}
+    for _, part in ipairs(off.components or {}) do a.components[part] = bare[part] or { 0, 0 } end
+    for _, part in ipairs(off.props or {}) do a.props[part] = { -1, 0 } end
+    return a
+end
+
 -- How many drawables, textures and colours the current ped has, for the editor's steppers.
 local function limits()
     local ped = PlayerPedId()
@@ -207,7 +218,7 @@ end
 
 RegisterNUICallback('preview', function(data, cb)
     if not Editor.open or type(data.appearance) ~= 'table' then return cb({}) end
-    apply(data.appearance)
+    apply(data.zone and undress(data.appearance, data.zone) or data.appearance)
     if data.focus then focus = data.focus camera() end
     cb({ limits = limits() })
 end)

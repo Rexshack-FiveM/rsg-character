@@ -22,6 +22,18 @@ Config.StarterOutfits = {
 }
 Config.CreationTattoos = false -- let new characters pick tattoos for free
 
+-- Clothes taken off while a player looks at tattoos, by body part. They go bare (Config.Bare) only on
+-- screen: nothing is saved, and everything is back on when the player leaves the tattoo page.
+local top = { 'torso', 'undershirt', 'arms', 'accessory', 'armour', 'decals', 'bag' }
+Config.TattooUndress = {
+    torso = { components = top },
+    head = { components = { 'mask', table.unpack(top) }, props = { 'hat', 'glasses', 'ears' } }, -- with the top: collars hide neck tattoos
+    left_arm = { components = top, props = { 'watch', 'bracelet' } },
+    right_arm = { components = top, props = { 'watch', 'bracelet' } },
+    left_leg = { components = { 'legs', 'shoes' } },
+    right_leg = { components = { 'legs', 'shoes' } },
+}
+
 -- Shops. price is per visit (per new tattoo in tattoo shops), paid from cash, then bank.
 Config.ShopDistance = 3.0
 Config.Shops = {

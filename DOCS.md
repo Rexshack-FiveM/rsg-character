@@ -112,3 +112,12 @@ Players at work in one of the jobs in `Config.WorkClothes.Jobs` wear that job's 
 - Nothing is logged to Discord: the jobs log their own shifts.
 
 Check in game: sleeves and hands of all three outfits for men and women, the vest over the shirt, and what F8 says about the pizza outfit.
+
+## Clothes off for tattoos (2.8.0)
+On the tattoo page (tattoo parlour, `/pedmenu`, and the creator with `Config.CreationTattoos`) the clothes over the chosen body part come off: the top for torso and arms (and watch and bracelet for arms), the top, mask, hat, glasses and earrings for the head, trousers and shoes for the legs. `Config.TattooUndress` lists the parts for each zone; an empty table (`torso = {}`) keeps the clothes on. What is worn instead comes from `Config.Bare`.
+
+It is only the preview: the page sends the zone with each `preview`, and the client takes the parts off a copy of the look. The look that is saved and paid for keeps its clothes. Choosing another body part, another tab, saving, closing or dying puts them back on. Other players nearby see the player undressed for that time.
+
+The button "Remove all tattoos" (locale key `remove_all`) takes every tattoo off the preview. It is free, is only saved with Save, and can be undone with Ctrl+Z.
+
+Check in game: that each body part is really bare for men and women, and that the clothes are back after saving and after closing.

@@ -12,6 +12,9 @@ See DOCS.md for the API.
 
 ESC leaves the creator and returns to the character list, and closes a shop without paying.
 
+## What's new in 2.8.0
+- **Tattoo parlour:** clothes that cover the chosen body part come off by themselves while a player looks at tattoos, and go back on when they leave. Which clothes come off is set in `Config.TattooUndress`. The button that said "Remove all" now says "Remove all tattoos". Not yet tested in game.
+
 ## What's new in 2.7.0
 - **Work clothes:** garbage collectors get overalls, forklift drivers a reflective vest and pizza riders the game's own Pizza This... outfit, by themselves when they start work. Their own clothes come back when they stop. Outfits and jobs are in `Config.WorkClothes`. Not yet tested in game.
 
