@@ -50,3 +50,6 @@ Messages to the player now use rsg-core's notification system (needs rsg-core 2.
 
 ## 2.6.4: fix
 The outfits page no longer shows the word "null" when there are no job outfits or civilian clothes.
+
+## License
+Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3). Material from others keeps its own licence, see [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
